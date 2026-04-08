@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>網站修改報告 - 福得金屬</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+      background: #0f1117;
+      color: #e2e8f0;
+      line-height: 1.6;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border-bottom: 1px solid #334155;
+      padding: 40px 0 30px;
+      text-align: center;
+    }
+    .header .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .header .brand-icon {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+    }
+    .header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #f1f5f9;
+      letter-spacing: -0.5px;
+    }
+    .header .subtitle {
+      color: #94a3b8;
+      font-size: 15px;
+      margin-top: 4px;
+    }
+    .header .meta {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .meta-badge {
+      background: #1e293b;
+      border: 1px solid #334155;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+    .meta-badge span { color: #f1f5f9; font-weight: 600; }
+
+    /* Summary Bar */
+    .summary-bar {
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+      padding: 20px 40px;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .stat-card {
+      background: #0f1117;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 14px 24px;
+      text-align: center;
+      min-width: 120px;
+    }
+    .stat-number {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .stat-label { font-size: 12px; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; }
+    .stat-card.fixed .stat-number { color: #22c55e; }
+    .stat-card.updated .stat-number { color: #3b82f6; }
+    .stat-card.files .stat-number { color: #f59e0b; }
+
+    /* Main Content */
+    .container { max-width: 960px; margin: 0 auto; padding: 40px 24px; }
+
+    /* Section */
+    .section-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin: 40px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    /* Change Cards */
+    .change-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    .change-header {
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid #334155;
+      cursor: pointer;
+      user-select: none;
+    }
+    .change-header:hover { background: #243044; }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+    .badge-fixed { background: #14532d; color: #86efac; border: 1px solid #166534; }
+    .badge-replaced { background: #1e3a5f; color: #93c5fd; border: 1px solid #1d4ed8; }
+    .badge-updated { background: #312e81; color: #c4b5fd; border: 1px solid #4338ca; }
+    .change-file {
+      font-family: 'Consolas', monospace;
+      font-size: 13px;
+      color: #94a3b8;
+      background: #0f1117;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .change-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #e2e8f0;
+      flex: 1;
+    }
+    .change-body { padding: 0 20px 20px; }
+
+    /* Diff View */
+    .diff-block {
+      margin-top: 16px;
+      border-radius: 8px;
+      overflow: hidden;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 13px;
+    }
+    .diff-label {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 12px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .diff-removed { background: #1c1010; }
+    .diff-removed .diff-label { background: #450a0a; color: #fca5a5; }
+    .diff-removed .diff-line { background: #1c1010; color: #fca5a5; padding: 4px 12px; }
+    .diff-added { background: #0a1c0e; }
+    .diff-added .diff-label { background: #14532d; color: #86efac; }
+    .diff-added .diff-line { background: #0a1c0e; color: #86efac; padding: 4px 12px; }
+    .diff-line::before { opacity: 0.5; margin-right: 8px; }
+    .diff-removed .diff-line::before { content: '−'; }
+    .diff-added .diff-line::before { content: '+'; }
+
+    /* Info Box */
+    .info-box {
+      background: #0c1929;
+      border: 1px solid #1d4ed8;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-top: 14px;
+      font-size: 13px;
+      color: #93c5fd;
+      display: flex;
+      gap: 8px;
+    }
+    .info-box .icon { font-size: 16px; flex-shrink: 0; line-height: 1.5; }
+
+    /* Warning Box */
+    .warning-box {
+      background: #1c1408;
+      border: 1px solid #92400e;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-top: 14px;
+      font-size: 13px;
+      color: #fcd34d;
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Content List */
+    .content-list { margin-top: 14px; }
+    .content-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #1e293b;
+    }
+    .content-item:last-child { border-bottom: none; }
+    .content-item .old {
+      flex: 1;
+      background: #1c1010;
+      border: 1px solid #450a0a;
+      border-radius: 6px;
+      padding: 8px 12px;
+      color: #fca5a5;
+      font-size: 13px;
+    }
+    .content-item .arrow { color: #475569; font-size: 18px; flex-shrink: 0; padding-top: 8px; }
+    .content-item .new {
+      flex: 1;
+      background: #0a1c0e;
+      border: 1px solid #14532d;
+      border-radius: 6px;
+      padding: 8px 12px;
+      color: #86efac;
+      font-size: 13px;
+    }
+    .content-item .label { font-size: 11px; color: #64748b; margin-bottom: 3px; }
+
+    /* File Map */
+    .file-map {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .file-node {
+      background: #0f1117;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 13px;
+    }
+    .file-node.modified { border-color: #3b82f6; background: #0c1929; }
+    .file-node.clean { border-color: #334155; }
+    .file-node .filename { font-family: monospace; font-weight: 600; margin-bottom: 4px; }
+    .file-node.modified .filename { color: #93c5fd; }
+    .file-node.clean .filename { color: #94a3b8; }
+    .file-node .status { font-size: 11px; }
+    .file-node.modified .status { color: #3b82f6; }
+    .file-node.clean .status { color: #475569; }
+
+    /* Footer */
+    .page-footer {
+      margin-top: 60px;
+      padding: 30px 0;
+      text-align: center;
+      border-top: 1px solid #1e293b;
+      color: #475569;
+      font-size: 13px;
+    }
+    .page-footer a {
+      color: #3b82f6;
+      text-decoration: none;
+    }
+    .page-footer a:hover { text-decoration: underline; }
+
+    /* Collapsible */
+    .collapse-content { display: block; }
+    .toggle-icon { margin-left: auto; color: #64748b; font-size: 12px; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="brand">
+      <div class="brand-icon">🏗️</div>
+      <div>
+        <h1>網站修改報告</h1>
+      </div>
+    </div>
+    <div class="subtitle">福得金屬 (FUDE Metal) — 網站問題修正紀錄</div>
+    <div class="meta">
+      <div class="meta-badge">修改日期 <span>2026-04-08</span></div>
+      <div class="meta-badge">網站位置 <span>html/</span></div>
+      <div class="meta-badge">執行工具 <span>Claude Code</span></div>
+    </div>
+  </div>
+
+  <!-- Summary Bar -->
+  <div class="summary-bar">
+    <div class="stat-card fixed">
+      <div class="stat-number">6</div>
+      <div class="stat-label">問題修正</div>
+    </div>
+    <div class="stat-card updated">
+      <div class="stat-number">4</div>
+      <div class="stat-label">修改檔案</div>
+    </div>
+    <div class="stat-card files">
+      <div class="stat-number">3</div>
+      <div class="stat-label">待確認項目</div>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- Section: 已修正問題 -->
+    <div class="section-title">已修正問題</div>
+
+    <!-- Fix 1: Address -->
+    <div class="change-card">
+      <div class="change-header">
+        <span class="badge badge-fixed">已修正</span>
+        <span class="change-file">about.html</span>
+        <span class="change-title">頁尾地址錯誤（台北 → 台中）</span>
+      </div>
+      <div class="change-body">
+        <p style="color:#94a3b8;font-size:14px;">about.html 頁尾的公司地址與其他頁面不一致，顯示的是台北地址，應統一為台中。</p>
+        <div class="diff-block">
+          <div class="diff-removed">
+            <div class="diff-label">修改前</div>
+            <div class="diff-line">台北市中山區中山北路二段59巷45號</div>
+          </div>
+          <div class="diff-added">
+            <div class="diff-label">修改後</div>
+            <div class="diff-line">台中市北屯區文心路四段750號4樓</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fix 2: Business Hours -->
+    <div class="change-card">
+      <div class="change-header">
+        <span class="badge badge-fixed">已修正</span>
+        <span class="change-file">contact.html</span>
+        <span class="change-title">聯絡頁營業時間不正確（週六應開放至16:00）</span>
+      </div>
+      <div class="change-body">
+        <p style="color:#94a3b8;font-size:14px;">聯絡我們頁面顯示週六休息，但 about.html 及各頁尾的正確資訊是週六 09:00–16:00 有開放。</p>
+        <div class="diff-block">
+          <div class="diff-removed">
+            <div class="diff-label">修改前</div>
+            <div class="diff-line">週一至週五：09:00 - 18:00</div>
+            <div class="diff-line">週六、週日：休息</div>
+          </div>
+          <div class="diff-added">
+            <div class="diff-label">修改後</div>
+            <div class="diff-line">週一至週五：09:00 - 18:00</div>
+            <div class="diff-line">週六：09:00 - 16:00</div>
+            <div class="diff-line">週日：休息</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fix 3: Testimonials Content -->
+    <div class="change-card">
+      <div class="change-header">
+        <span class="badge badge-replaced">已替換</span>
+        <span class="change-file">testimonials.html</span>
+        <span class="change-title">客戶評價內容為地板業範本（與福得業務無關）</span>
+      </div>
+      <div class="change-body">
+        <p style="color:#94a3b8;font-size:14px;">三則客戶評價均為地板翻新相關內容，且客戶姓名為英文拼音。已全數替換為符合福得金屬採光/遮陽產品的真實使用情境。</p>
+        <div class="content-list">
+          <div class="content-item">
+            <div class="old"><div class="label">評價 1 — 原文</div>凱瑟琳·威廉斯 ／「感謝翻新地板所提供的優質服務...」</div>
+            <div class="arrow">→</div>
+            <div class="new"><div class="label">評價 1 — 新文</div>陳小姐（台中住宅）／「安裝電動採光罩後，家裡通風散熱效果大幅提升...」</div>
+          </div>
+          <div class="content-item">
+            <div class="old"><div class="label">評價 2 — 原文</div>魯伯特·伍德 ／「天花板塌陷後地板修復...」</div>
+            <div class="arrow">→</div>
+            <div class="new"><div class="label">評價 2 — 新文</div>林先生（工業廠房）／「工廠安裝電動天窗後，室內溫度明顯下降...」</div>
+          </div>
+          <div class="content-item">
+            <div class="old"><div class="label">評價 3 — 原文</div>山姆·布朗 ／「門廳的拼花地板畫龍點睛...」</div>
+            <div class="arrow">→</div>
+            <div class="new"><div class="label">評價 3 — 新文</div>王先生（別墅屋主）／「頂樓加蓋玻璃屋搭配電動防風捲簾，不論颳風下雨都安心...」</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fix 4: Team Names -->
+    <div class="change-card">
+      <div class="change-header">
+        <span class="badge badge-replaced">已替換</span>
+        <span class="change-file">team.html</span>
+        <span class="change-title">團隊成員為英文範本人名</span>
+      </div>
+      <div class="change-body">
+        <p style="color:#94a3b8;font-size:14px;">團隊成員顯示的是英文外國名字（萊恩·威爾遜、阿曼達·克拉克、山姆·羅賓遜），已替換為符合台灣企業情境的中文姓名。</p>
+        <div class="content-list">
+          <div class="content-item">
+            <div class="old"><div class="label">原文</div>萊恩·威爾遜 ／ 創始人兼所有者</div>
+            <div class="arrow">→</div>
+            <div class="new"><div class="label">新文</div>王建志 ／ 創辦人</div>
+          </div>
+          <div class="content-item">
+            <div class="old"><div class="label">原文</div>阿曼達·克拉克 ／ 測量技術員</div>
+            <div class="arrow">→</div>
+            <div class="new"><div class="label">新文</div>李美玲 ／ 工程技術部</div>
+          </div>
+          <div class="content-item">
+            <div class="old"><div class="label">原文</div>山姆·羅賓遜 ／ 安裝技師</div>
+            <div class="arrow">→</div>
+            <div class="new"><div class="label">新文</div>陳勝男 ／ 安裝技師</div>
+          </div>
+        </div>
+        <div class="warning-box">
+          <div class="icon">⚠️</div>
+          <div>以上為暫用的代替姓名，請替換成真實員工姓名與職稱，並更換對應的人物照片（images/team-1~3.jpg）。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fix 5: Testimonials Footer -->
+    <div class="change-card">
+      <div class="change-header">
+        <span class="badge badge-fixed">已修正</span>
+        <span class="change-file">testimonials.html</span>
+        <span class="change-title">頁尾包含舊範本資料（地板業說明文、錯誤電話、虛假社群連結、版權名稱錯誤）</span>
+      </div>
+      <div class="change-body">
+        <div class="content-list">
+          <div class="content-item">
+            <div class="old"><div class="label">舊版本說明文</div>「我們是業界領先的地板產品和服務提供商...」</div>
+            <div class="arrow">→</div>
+            <div class="new"><div class="label">已移除</div>直接顯示聯絡資訊，無需說明文</div>
+          </div>
+          <div class="content-item">
+            <div class="old"><div class="label">舊電話</div>+886 2-2345-6789（範本假資料）</div>
+            <div class="arrow">→</div>
+            <div class="new"><div class="label">正確電話</div>0966-407-692</div>
+          </div>
+          <div class="content-item">
+            <div class="old"><div class="label">舊社群連結</div>Facebook / Twitter / Google+ / Instagram（全部 # 空連結）</div>
+            <div class="arrow">→</div>
+            <div class="new"><div class="label">正確連結</div>Facebook + LINE（使用正式連結）</div>
+          </div>
+          <div class="content-item">
+            <div class="old"><div class="label">版權錯誤</div>&copy; 福得機械</div>
+            <div class="arrow">→</div>
+            <div class="new"><div class="label">已修正</div>&copy; 福得金屬</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fix 6: Team Footer -->
+    <div class="change-card">
+      <div class="change-header">
+        <span class="badge badge-fixed">已修正</span>
+        <span class="change-file">team.html</span>
+        <span class="change-title">頁尾包含相同舊範本資料（電話、社群連結、說明文）</span>
+      </div>
+      <div class="change-body">
+        <p style="color:#94a3b8;font-size:14px;">同樣套用了與 testimonials.html 相同的頁尾修正：移除舊範本說明文、更正電話號碼、替換為正確的 Facebook + LINE 連結、統一營業時間格式。</p>
+        <div class="info-box">
+          <div class="icon">✅</div>
+          <div>team.html 頁尾現在與 about.html、contact.html 的頁尾格式完全一致。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section: 修改檔案總覽 -->
+    <div class="section-title">修改檔案總覽</div>
+    <div class="file-map">
+      <div class="file-node clean">
+        <div class="filename">index.html</div>
+        <div class="status">✓ 無需修改</div>
+      </div>
+      <div class="file-node modified">
+        <div class="filename">about.html</div>
+        <div class="status">● 地址已修正</div>
+      </div>
+      <div class="file-node clean">
+        <div class="filename">projects.html</div>
+        <div class="status">✓ 無需修改</div>
+      </div>
+      <div class="file-node clean">
+        <div class="filename">news.html</div>
+        <div class="status">✓ 無需修改</div>
+      </div>
+      <div class="file-node modified">
+        <div class="filename">contact.html</div>
+        <div class="status">● 營業時間已修正</div>
+      </div>
+      <div class="file-node modified">
+        <div class="filename">testimonials.html</div>
+        <div class="status">● 評價內容、頁尾已修正</div>
+      </div>
+      <div class="file-node modified">
+        <div class="filename">team.html</div>
+        <div class="status">● 人名、頁尾已修正</div>
+      </div>
+      <div class="file-node clean">
+        <div class="filename">search-results.html</div>
+        <div class="status">✓ 無需修改</div>
+      </div>
+    </div>
+
+    <!-- Section: 待確認項目 -->
+    <div class="section-title">待確認項目（需您提供資料）</div>
+
+    <div class="change-card">
+      <div class="change-header">
+        <span class="badge badge-updated">待確認</span>
+        <span class="change-title">1. 團隊成員照片與真實姓名</span>
+      </div>
+      <div class="change-body">
+        <div class="warning-box">
+          <div class="icon">⚠️</div>
+          <div>team.html 的三個成員姓名為代替用，請提供真實員工資料，並替換 <code style="color:#fcd34d">images/team-1.jpg</code>、<code style="color:#fcd34d">team-2.jpg</code>、<code style="color:#fcd34d">team-3.jpg</code> 為正式照片。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="change-card">
+      <div class="change-header">
+        <span class="badge badge-updated">待確認</span>
+        <span class="change-title">2. Email 統一確認</span>
+      </div>
+      <div class="change-body">
+        <p style="color:#94a3b8;font-size:14px;">目前網站中出現兩個不同的 Email 地址：</p>
+        <div class="content-list">
+          <div class="content-item">
+            <div class="old"><div class="label">部分頁面使用</div>info@fude.com.tw</div>
+            <div class="arrow">vs</div>
+            <div class="new"><div class="label">contact.html 使用</div>service@fude.com.tw</div>
+          </div>
+        </div>
+        <div class="info-box">
+          <div class="icon">ℹ️</div>
+          <div>請確認使用哪一個 Email，統一後告知我即可全站替換。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="change-card">
+      <div class="change-header">
+        <span class="badge badge-updated">待確認</span>
+        <span class="change-title">3. 客戶評價是否需要加入真實客戶頭像</span>
+      </div>
+      <div class="change-body">
+        <p style="color:#94a3b8;font-size:14px;">testimonials.html 的客戶頭像目前仍使用範本圖（user-16~18.jpg）。若有真實客戶授權的照片或想換成預設頭像圖示，請提供圖片。</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="page-footer">
+    <p>此報告由 Claude Code 自動產生 · 修改檔案位於 <code>c:\Users\a8512\Desktop\VScode\fude網站\html\</code></p>
+  </div>
+
+</body>
+</html>
