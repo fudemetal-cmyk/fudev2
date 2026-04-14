@@ -1991,3 +1991,16 @@
 		}
 	});
 }());
+
+// Meta Pixel — Contact 事件追蹤
+// 攔截所有頁面的電話與 LINE 連結點擊
+document.addEventListener('click', function (e) {
+  var el = e.target.closest('a');
+  if (!el) return;
+  var href = el.getAttribute('href') || '';
+  if (href.startsWith('tel:') || href.indexOf('lin.ee') !== -1) {
+    if (typeof fbq === 'function') {
+      fbq('track', 'Contact');
+    }
+  }
+});

@@ -22,6 +22,42 @@
     <link rel="stylesheet" href="css/fonts.css">
     <link rel="stylesheet" href="css/style.css" id="main-styles-link">
     <link rel="stylesheet" href="css/custom.css">
+    <!-- SEO -->
+    <meta name="description" content="福得 FUDE 天窗施工實績，累積 1,200 件以上案例。滑蓋式、上掀式、百葉天窗、電動採光罩完工照片，全台住宅、透天、商辦安裝紀錄。｜福得金屬">
+    <link rel="canonical" href="https://fudemetal.com/projects">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="實績案例｜福得 FUDE 天窗 — 1,200件以上施工紀錄">
+    <meta property="og:description" content="滑蓋式、上掀式、百葉、電動採光罩天窗施工實績。全台住宅、透天、商辦完工照片一覽。">
+    <meta property="og:image" content="https://fudemetal.com/img/projects/滑蓋天窗-01.jpg">
+    <meta property="og:url" content="https://fudemetal.com/projects">
+    <meta property="og:locale" content="zh_TW">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type":"ListItem","position":1,"name":"首頁","item":"https://fudemetal.com/"},
+        {"@type":"ListItem","position":2,"name":"實績案例","item":"https://fudemetal.com/projects"}
+      ]
+    }
+    </script>
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '2438172653273532');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=2438172653273532&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
   </head>
   <body>
     <!-- Google Tag Manager (noscript) -->
@@ -47,7 +83,7 @@
                   <!-- RD Navbar Toggle-->
                   <button class="rd-navbar-toggle" data-rd-navbar-toggle=".rd-navbar-nav-wrap"><span></span></button>
                   <!-- RD Navbar Brand-->
-                  <div class="rd-navbar-brand"><a class="brand" href="index.html"><img src="img/FUDE-03.png" alt="" width="149" height="43"/></a></div>
+                  <div class="rd-navbar-brand"><a class="brand" href="index.html"><img src="img/FUDE-03.png" alt="福得金屬 FUDE 品牌標誌" width="149" height="43"/></a></div>
                 </div>
                 <div class="rd-navbar-main-element">
                   <div class="rd-navbar-nav-wrap">
@@ -55,7 +91,7 @@
                       <li class="rd-nav-item"><a class="rd-nav-link" href="index.html">首頁</a></li>
                       <li class="rd-nav-item"><a class="rd-nav-link" href="products.html">產品型錄</a></li>
                       <li class="rd-nav-item"><a class="rd-nav-link" href="shop.html">官方商城</a></li>
-                      <li class="rd-nav-item"><a class="rd-nav-link" href="b2b.html">同業經銷</a></li>
+                      <li class="rd-nav-item"><a class="rd-nav-link" href="b2b.html">同業合作</a></li>
                       <li class="rd-nav-item active"><a class="rd-nav-link" href="projects.html">實績案例</a></li>
                       <li class="rd-nav-item"><a class="rd-nav-link" href="contact.html">聯絡我們</a></li>
                     </ul>
@@ -71,7 +107,7 @@
       <section class="breadcrumbs-custom-inset">
         <div class="breadcrumbs-custom context-dark">
           <div class="container">
-            <h2 class="breadcrumbs-custom-title">實績案例</h2>
+            <h1 class="breadcrumbs-custom-title">實績案例</h1>
             <ul class="breadcrumbs-custom-path">
               <li><a href="index.html">首頁</a></li>
               <li class="active">實績案例</li>
@@ -80,89 +116,316 @@
         </div>
       </section>
 
-      <!-- Gallery Helper Style -->
+      <!-- Gallery Style -->
       <style>
         .proj-figure { position:relative; padding-top:75%; overflow:hidden; }
         .proj-figure img { position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; }
-        .proj-label { display:inline-block; background:#1565c0; color:#fff; font-size:12px; font-weight:600; padding:4px 14px; border-radius:20px; margin-bottom:20px; }
-        .proj-section-title { font-weight:700; margin-bottom:6px; }
+        /* Filter bar */
+        .proj-filter-bar { background:#f4f6f8; border-bottom:1px solid #e0e0e0; padding:16px 0; }
+        .proj-filter-row { display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+        .proj-filter-row:last-child { margin-bottom:0; }
+        .proj-filter-label { font-size:12px; color:#888; font-weight:600; white-space:nowrap; min-width:60px; }
+        .proj-filter-btn { border:1.5px solid #ccc; background:#fff; color:#555; font-size:12px; font-weight:600; padding:5px 14px; border-radius:20px; cursor:pointer; transition:all .15s; line-height:1.4; }
+        .proj-filter-btn.active { background:#1565c0; border-color:#1565c0; color:#fff; }
+        .proj-filter-btn:hover:not(.active) { border-color:#1565c0; color:#1565c0; }
+        /* Scene badge on card */
+        .proj-scene-badge { position:absolute; bottom:8px; left:8px; background:rgba(0,0,0,0.55); color:#fff; font-size:10px; font-weight:600; padding:2px 8px; border-radius:10px; pointer-events:none; z-index:2; }
+        .proj-card.hidden { display:none !important; }
       </style>
 
-      <!-- 滑蓋式天窗 -->
+      <!-- Filter Bar -->
+      <div class="proj-filter-bar">
+        <div class="container">
+          <div class="proj-filter-row">
+            <span class="proj-filter-label">產品類型</span>
+            <button class="proj-filter-btn active" data-ftype="product" data-fval="all">全部</button>
+            <button class="proj-filter-btn" data-ftype="product" data-fval="slide">滑蓋式</button>
+            <button class="proj-filter-btn" data-ftype="product" data-fval="lift">上掀式</button>
+            <button class="proj-filter-btn" data-ftype="product" data-fval="louver">百葉</button>
+            <button class="proj-filter-btn" data-ftype="product" data-fval="custom">客製大型</button>
+          </div>
+          <div class="proj-filter-row">
+            <span class="proj-filter-label">使用場景</span>
+            <button class="proj-filter-btn active" data-ftype="scene" data-fval="all">全部</button>
+            <button class="proj-filter-btn" data-ftype="scene" data-fval="採光罩">採光罩</button>
+            <button class="proj-filter-btn" data-ftype="scene" data-fval="爬梯口">爬梯口</button>
+            <button class="proj-filter-btn" data-ftype="scene" data-fval="斜屋瓦">斜屋瓦</button>
+            <button class="proj-filter-btn" data-ftype="scene" data-fval="小木屋">小木屋</button>
+            <button class="proj-filter-btn" data-ftype="scene" data-fval="SPA池">SPA池</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gallery Grid -->
       <section class="section section-lg bg-default">
         <div class="container">
-          <div class="text-center" style="margin-bottom:36px;">
-            <span class="proj-label">滑蓋式天窗</span>
-            <h4 class="proj-section-title wow fadeInUp">平移開啟・抗風壓設計</h4>
+          <div id="proj-gallery" class="row row-20" data-lightgallery="group">
+
+            <!-- 滑蓋天窗-01 | slide | 爬梯口 -->
+            <div class="col-6 col-sm-4 col-lg-3 proj-card" data-product="slide" data-scene="爬梯口">
+              <article class="thumbnail thumbnail-mary thumbnail-sm">
+                <div class="proj-figure"><img src="img/projects/滑蓋天窗-01.jpg" alt="滑蓋式天窗－爬梯口安裝" loading="lazy"><span class="proj-scene-badge">爬梯口</span></div>
+                <div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/滑蓋天窗-01.jpg" data-lightgallery="item"><img src="img/projects/滑蓋天窗-01.jpg" alt="福得金屬滑蓋式天窗施工實績第01案"></a></div>
+              </article>
+            </div>
+
+            <!-- 滑蓋天窗-014 | slide | 採光罩 -->
+            <div class="col-6 col-sm-4 col-lg-3 proj-card" data-product="slide" data-scene="採光罩">
+              <article class="thumbnail thumbnail-mary thumbnail-sm">
+                <div class="proj-figure"><img src="img/projects/滑蓋天窗-014.jpg" alt="滑蓋式天窗－採光罩替換" loading="lazy"><span class="proj-scene-badge">採光罩</span></div>
+                <div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/滑蓋天窗-014.jpg" data-lightgallery="item"><img src="img/projects/滑蓋天窗-014.jpg" alt="福得金屬滑蓋式天窗施工實績第014案"></a></div>
+              </article>
+            </div>
+
+            <!-- 滑蓋天窗-02 | slide | 爬梯口 -->
+            <div class="col-6 col-sm-4 col-lg-3 proj-card" data-product="slide" data-scene="爬梯口">
+              <article class="thumbnail thumbnail-mary thumbnail-sm">
+                <div class="proj-figure"><img src="img/projects/滑蓋天窗-02.jpg" alt="滑蓋式天窗－爬梯口安裝" loading="lazy"><span class="proj-scene-badge">爬梯口</span></div>
+                <div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/滑蓋天窗-02.jpg" data-lightgallery="item"><img src="img/projects/滑蓋天窗-02.jpg" alt="福得金屬滑蓋式天窗施工實績第02案"></a></div>
+              </article>
+            </div>
+
+            <!-- 滑蓋天窗-03 | slide | 採光罩 -->
+            <div class="col-6 col-sm-4 col-lg-3 proj-card" data-product="slide" data-scene="採光罩">
+              <article class="thumbnail thumbnail-mary thumbnail-sm">
+                <div class="proj-figure"><img src="img/projects/滑蓋天窗-03.jpg" alt="滑蓋式天窗－採光罩替換" loading="lazy"><span class="proj-scene-badge">採光罩</span></div>
+                <div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/滑蓋天窗-03.jpg" data-lightgallery="item"><img src="img/projects/滑蓋天窗-03.jpg" alt="福得金屬滑蓋式天窗施工實績第03案"></a></div>
+              </article>
+            </div>
+
+            <!-- 滑蓋天窗-04 | slide | 未分類 -->
+            <div class="col-6 col-sm-4 col-lg-3 proj-card" data-product="slide" data-scene="">
+              <article class="thumbnail thumbnail-mary thumbnail-sm">
+                <div class="proj-figure"><img src="img/projects/滑蓋天窗-04.jpg" alt="滑蓋式天窗施工實績" loading="lazy"></div>
+                <div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/滑蓋天窗-04.jpg" data-lightgallery="item"><img src="img/projects/滑蓋天窗-04.jpg" alt="福得金屬滑蓋式天窗施工實績第04案"></a></div>
+              </article>
+            </div>
+
+            <!-- 滑蓋天窗-05 | slide | 採光罩 -->
+            <div class="col-6 col-sm-4 col-lg-3 proj-card" data-product="slide" data-scene="採光罩">
+              <article class="thumbnail thumbnail-mary thumbnail-sm">
+                <div class="proj-figure"><img src="img/projects/滑蓋天窗-05.jpg" alt="滑蓋式天窗－採光罩替換" loading="lazy"><span class="proj-scene-badge">採光罩</span></div>
+                <div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/滑蓋天窗-05.jpg" data-lightgallery="item"><img src="img/projects/滑蓋天窗-05.jpg" alt="福得金屬滑蓋式天窗施工實績第05案"></a></div>
+              </article>
+            </div>
+
+            <!-- 滑蓋天窗-06 | slide | 未分類 -->
+            <div class="col-6 col-sm-4 col-lg-3 proj-card" data-product="slide" data-scene="">
+              <article class="thumbnail thumbnail-mary thumbnail-sm">
+                <div class="proj-figure"><img src="img/projects/滑蓋天窗-06.jpg" alt="滑蓋式天窗施工實績" loading="lazy"></div>
+                <div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/滑蓋天窗-06.jpg" data-lightgallery="item"><img src="img/projects/滑蓋天窗-06.jpg" alt="福得金屬滑蓋式天窗施工實績第06案"></a></div>
+              </article>
+            </div>
+
+            <!-- 滑蓋天窗-07 | slide | 採光罩 -->
+            <div class="col-6 col-sm-4 col-lg-3 proj-card" data-product="slide" data-scene="採光罩">
+              <article class="thumbnail thumbnail-mary thumbnail-sm">
+                <div class="proj-figure"><img src="img/projects/滑蓋天窗-07.jpg" alt="滑蓋式天窗－採光罩替換" loading="lazy"><span class="proj-scene-badge">採光罩</span></div>
+                <div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/滑蓋天窗-07.jpg" data-lightgallery="item"><img src="img/projects/滑蓋天窗-07.jpg" alt="福得金屬滑蓋式天窗施工實績第07案"></a></div>
+              </article>
+            </div>
+
+            <!-- 滑蓋天窗-08 | slide | 斜屋瓦 -->
+            <div class="col-6 col-sm-4 col-lg-3 proj-card" data-product="slide" data-scene="斜屋瓦">
+              <article class="thumbnail thumbnail-mary thumbnail-sm">
+                <div class="proj-figure"><img src="img/projects/滑蓋天窗-08.jpg" alt="滑蓋式天窗－斜屋頂屋瓦安裝" loading="lazy"><span class="proj-scene-badge">斜屋瓦</span></div>
+                <div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/滑蓋天窗-08.jpg" data-lightgallery="item"><img src="img/projects/滑蓋天窗-08.jpg" alt="福得金屬滑蓋式天窗施工實績第08案"></a></div>
+              </article>
+            </div>
+
+            <!-- 滑蓋天窗-10 | slide | 採光罩 -->
+            <div class="col-6 col-sm-4 col-lg-3 proj-card" data-product="slide" data-scene="採光罩">
+              <article class="thumbnail thumbnail-mary thumbnail-sm">
+                <div class="proj-figure"><img src="img/projects/滑蓋天窗-10.jpg" alt="滑蓋式天窗－採光罩替換" loading="lazy"><span class="proj-scene-badge">採光罩</span></div>
+                <div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/滑蓋天窗-10.jpg" data-lightgallery="item"><img src="img/projects/滑蓋天窗-10.jpg" alt="福得金屬滑蓋式天窗施工實績第10案"></a></div>
+              </article>
+            </div>
+
+            <!-- 滑蓋天窗-11 | slide | 未分類 -->
+            <div class="col-6 col-sm-4 col-lg-3 proj-card" data-product="slide" data-scene="">
+              <article class="thumbnail thumbnail-mary thumbnail-sm">
+                <div class="proj-figure"><img src="img/projects/滑蓋天窗-11.jpg" alt="滑蓋式天窗施工實績" loading="lazy"></div>
+                <div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/滑蓋天窗-11.jpg" data-lightgallery="item"><img src="img/projects/滑蓋天窗-11.jpg" alt="福得金屬滑蓋式天窗施工實績第11案"></a></div>
+              </article>
+            </div>
+
+            <!-- 滑蓋天窗-12 | slide | 斜屋瓦 -->
+            <div class="col-6 col-sm-4 col-lg-3 proj-card" data-product="slide" data-scene="斜屋瓦">
+              <article class="thumbnail thumbnail-mary thumbnail-sm">
+                <div class="proj-figure"><img src="img/projects/滑蓋天窗-12.jpg" alt="滑蓋式天窗－斜屋頂屋瓦安裝" loading="lazy"><span class="proj-scene-badge">斜屋瓦</span></div>
+                <div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/滑蓋天窗-12.jpg" data-lightgallery="item"><img src="img/projects/滑蓋天窗-12.jpg" alt="福得金屬滑蓋式天窗施工實績第12案"></a></div>
+              </article>
+            </div>
+
+            <!-- 滑蓋天窗-13 | slide | 爬梯口 -->
+            <div class="col-6 col-sm-4 col-lg-3 proj-card" data-product="slide" data-scene="爬梯口">
+              <article class="thumbnail thumbnail-mary thumbnail-sm">
+                <div class="proj-figure"><img src="img/projects/滑蓋天窗-13.jpg" alt="滑蓋式天窗－RC爬梯口" loading="lazy"><span class="proj-scene-badge">爬梯口</span></div>
+                <div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/滑蓋天窗-13.jpg" data-lightgallery="item"><img src="img/projects/滑蓋天窗-13.jpg" alt="福得金屬滑蓋式天窗施工實績第13案"></a></div>
+              </article>
+            </div>
+
+            <!-- 滑蓋天窗-15 | slide | 斜屋瓦 -->
+            <div class="col-6 col-sm-4 col-lg-3 proj-card" data-product="slide" data-scene="斜屋瓦">
+              <article class="thumbnail thumbnail-mary thumbnail-sm">
+                <div class="proj-figure"><img src="img/projects/滑蓋天窗-15.jpg" alt="滑蓋式天窗－斜屋頂屋瓦安裝" loading="lazy"><span class="proj-scene-badge">斜屋瓦</span></div>
+                <div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/滑蓋天窗-15.jpg" data-lightgallery="item"><img src="img/projects/滑蓋天窗-15.jpg" alt="福得金屬滑蓋式天窗施工實績第15案"></a></div>
+              </article>
+            </div>
+
+            <!-- 上掀天窗 | lift | 斜屋瓦 -->
+            <div class="col-6 col-sm-4 col-lg-3 proj-card" data-product="lift" data-scene="斜屋瓦">
+              <article class="thumbnail thumbnail-mary thumbnail-sm">
+                <div class="proj-figure"><img src="img/projects/上掀天窗.jpg" alt="電動上掀式天窗－斜屋頂屋瓦" loading="lazy"><span class="proj-scene-badge">斜屋瓦</span></div>
+                <div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/上掀天窗.jpg" data-lightgallery="item"><img src="img/projects/上掀天窗.jpg" alt="福得金屬上掀式天窗施工實績"></a></div>
+              </article>
+            </div>
+
+            <!-- 上掀天窗02 | lift | SPA池 -->
+            <div class="col-6 col-sm-4 col-lg-3 proj-card" data-product="lift" data-scene="SPA池">
+              <article class="thumbnail thumbnail-mary thumbnail-sm">
+                <div class="proj-figure"><img src="img/projects/上掀天窗02.jpg" alt="電動上掀式天窗－SPA池採光通風" loading="lazy"><span class="proj-scene-badge">SPA池</span></div>
+                <div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/上掀天窗02.jpg" data-lightgallery="item"><img src="img/projects/上掀天窗02.jpg" alt="福得金屬上掀式天窗施工實績第02案"></a></div>
+              </article>
+            </div>
+
+            <!-- 上掀天窗03 | lift | 採光罩 -->
+            <div class="col-6 col-sm-4 col-lg-3 proj-card" data-product="lift" data-scene="採光罩">
+              <article class="thumbnail thumbnail-mary thumbnail-sm">
+                <div class="proj-figure"><img src="img/projects/上掀天窗03.jpg" alt="電動上掀式天窗－採光罩替換" loading="lazy"><span class="proj-scene-badge">採光罩</span></div>
+                <div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/上掀天窗03.jpg" data-lightgallery="item"><img src="img/projects/上掀天窗03.jpg" alt="福得金屬上掀式天窗施工實績第03案"></a></div>
+              </article>
+            </div>
+
+            <!-- 上掀天窗04 | lift | 採光罩 -->
+            <div class="col-6 col-sm-4 col-lg-3 proj-card" data-product="lift" data-scene="採光罩">
+              <article class="thumbnail thumbnail-mary thumbnail-sm">
+                <div class="proj-figure"><img src="img/projects/上掀天窗04.jpg" alt="電動上掀式天窗－採光罩替換" loading="lazy"><span class="proj-scene-badge">採光罩</span></div>
+                <div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/上掀天窗04.jpg" data-lightgallery="item"><img src="img/projects/上掀天窗04.jpg" alt="福得金屬上掀式天窗施工實績第04案"></a></div>
+              </article>
+            </div>
+
+            <!-- 百葉天窗01 | louver | 斜屋瓦 -->
+            <div class="col-6 col-sm-4 col-lg-3 proj-card" data-product="louver" data-scene="斜屋瓦">
+              <article class="thumbnail thumbnail-mary thumbnail-sm">
+                <div class="proj-figure"><img src="img/projects/百葉天窗01.jpg" alt="防水遮陽百葉－斜屋頂屋瓦" loading="lazy"><span class="proj-scene-badge">斜屋瓦</span></div>
+                <div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/百葉天窗01.jpg" data-lightgallery="item"><img src="img/projects/百葉天窗01.jpg" alt="福得金屬百葉天窗施工實績第01案"></a></div>
+              </article>
+            </div>
+
+            <!-- 百葉天窗02 | louver | 小木屋 -->
+            <div class="col-6 col-sm-4 col-lg-3 proj-card" data-product="louver" data-scene="小木屋">
+              <article class="thumbnail thumbnail-mary thumbnail-sm">
+                <div class="proj-figure"><img src="img/projects/百葉天窗02.jpg" alt="防水遮陽百葉－小木屋安裝" loading="lazy"><span class="proj-scene-badge">小木屋</span></div>
+                <div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/百葉天窗02.jpg" data-lightgallery="item"><img src="img/projects/百葉天窗02.jpg" alt="福得金屬百葉天窗施工實績第02案"></a></div>
+              </article>
+            </div>
+
+            <!-- 百葉天窗03 | louver | 採光罩 -->
+            <div class="col-6 col-sm-4 col-lg-3 proj-card" data-product="louver" data-scene="採光罩">
+              <article class="thumbnail thumbnail-mary thumbnail-sm">
+                <div class="proj-figure"><img src="img/projects/百葉天窗03.jpg" alt="防水遮陽百葉－採光罩替換" loading="lazy"><span class="proj-scene-badge">採光罩</span></div>
+                <div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/百葉天窗03.jpg" data-lightgallery="item"><img src="img/projects/百葉天窗03.jpg" alt="福得金屬百葉天窗施工實績第03案"></a></div>
+              </article>
+            </div>
+
+            <!-- 百葉天窗04 | louver | 斜屋瓦 -->
+            <div class="col-6 col-sm-4 col-lg-3 proj-card" data-product="louver" data-scene="斜屋瓦">
+              <article class="thumbnail thumbnail-mary thumbnail-sm">
+                <div class="proj-figure"><img src="img/projects/百葉天窗04.jpg" alt="防水遮陽百葉－斜屋頂屋瓦" loading="lazy"><span class="proj-scene-badge">斜屋瓦</span></div>
+                <div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/百葉天窗04.jpg" data-lightgallery="item"><img src="img/projects/百葉天窗04.jpg" alt="福得金屬百葉天窗施工實績第04案"></a></div>
+              </article>
+            </div>
+
+            <!-- 採光罩天窗 | custom | 採光罩 -->
+            <div class="col-6 col-sm-4 col-lg-3 proj-card" data-product="custom" data-scene="採光罩">
+              <article class="thumbnail thumbnail-mary thumbnail-sm">
+                <div class="proj-figure"><img src="img/projects/採光罩天窗.jpg" alt="客製採光罩天窗替換" loading="lazy"><span class="proj-scene-badge">採光罩</span></div>
+                <div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/採光罩天窗.jpg" data-lightgallery="item"><img src="img/projects/採光罩天窗.jpg" alt="福得金屬採光罩天窗施工完工照"></a></div>
+              </article>
+            </div>
+
+            <!-- 玻璃採光罩 | custom | 未分類 -->
+            <div class="col-6 col-sm-4 col-lg-3 proj-card" data-product="custom" data-scene="">
+              <article class="thumbnail thumbnail-mary thumbnail-sm">
+                <div class="proj-figure"><img src="img/projects/玻璃採光罩.jpg" alt="玻璃採光罩客製天窗" loading="lazy"></div>
+                <div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/玻璃採光罩.jpg" data-lightgallery="item"><img src="img/projects/玻璃採光罩.jpg" alt="福得金屬玻璃採光罩施工完工照"></a></div>
+              </article>
+            </div>
+
+            <!-- 電動採光罩 | custom | SPA池 -->
+            <div class="col-6 col-sm-4 col-lg-3 proj-card" data-product="custom" data-scene="SPA池">
+              <article class="thumbnail thumbnail-mary thumbnail-sm">
+                <div class="proj-figure"><img src="img/projects/電動採光罩.jpg" alt="電動採光罩天窗－SPA池" loading="lazy"><span class="proj-scene-badge">SPA池</span></div>
+                <div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/電動採光罩.jpg" data-lightgallery="item"><img src="img/projects/電動採光罩.jpg" alt="福得金屬電動採光罩施工完工照"></a></div>
+              </article>
+            </div>
+
+            <!-- FUDE-07 | custom | SPA池 -->
+            <div class="col-6 col-sm-4 col-lg-3 proj-card" data-product="custom" data-scene="SPA池">
+              <article class="thumbnail thumbnail-mary thumbnail-sm">
+                <div class="proj-figure"><img src="img/projects/FUDE-07.jpg" alt="大型天窗客製－SPA池採光" loading="lazy"><span class="proj-scene-badge">SPA池</span></div>
+                <div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/FUDE-07.jpg" data-lightgallery="item"><img src="img/projects/FUDE-07.jpg" alt="福得金屬天窗施工完工實景"></a></div>
+              </article>
+            </div>
+
+            <!-- 通風天窗 | custom | 未分類 -->
+            <div class="col-6 col-sm-4 col-lg-3 proj-card" data-product="custom" data-scene="">
+              <article class="thumbnail thumbnail-mary thumbnail-sm">
+                <div class="proj-figure"><img src="img/projects/通風天窗.jpg" alt="通風天窗客製案例" loading="lazy"></div>
+                <div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/通風天窗.jpg" data-lightgallery="item"><img src="img/projects/通風天窗.jpg" alt="福得金屬通風天窗施工完工照"></a></div>
+              </article>
+            </div>
+
+            <!-- 出入口 | custom | 爬梯口 -->
+            <div class="col-6 col-sm-4 col-lg-3 proj-card" data-product="custom" data-scene="爬梯口">
+              <article class="thumbnail thumbnail-mary thumbnail-sm">
+                <div class="proj-figure"><img src="img/projects/出入口.jpg" alt="天窗出入口爬梯口案例" loading="lazy"><span class="proj-scene-badge">爬梯口</span></div>
+                <div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/出入口.jpg" data-lightgallery="item"><img src="img/projects/出入口.jpg" alt="福得金屬天窗施工實績 — 出入口"></a></div>
+              </article>
+            </div>
+
           </div>
-          <div class="row row-20" data-lightgallery="group">
-            <div class="col-6 col-sm-4 col-lg-3 wow fadeInUp" data-wow-delay="0s"><article class="thumbnail thumbnail-mary thumbnail-sm"><div class="proj-figure"><img src="img/projects/滑蓋天窗-01.jpg" alt="滑蓋式天窗"></div><div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/滑蓋天窗-01.jpg" data-lightgallery="item"><img src="img/projects/滑蓋天窗-01.jpg" alt=""></a></div></article></div>
-            <div class="col-6 col-sm-4 col-lg-3 wow fadeInUp" data-wow-delay=".05s"><article class="thumbnail thumbnail-mary thumbnail-sm"><div class="proj-figure"><img src="img/projects/滑蓋天窗-014.jpg" alt="滑蓋式天窗"></div><div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/滑蓋天窗-014.jpg" data-lightgallery="item"><img src="img/projects/滑蓋天窗-014.jpg" alt=""></a></div></article></div>
-            <div class="col-6 col-sm-4 col-lg-3 wow fadeInUp" data-wow-delay=".1s"><article class="thumbnail thumbnail-mary thumbnail-sm"><div class="proj-figure"><img src="img/projects/滑蓋天窗-02.jpg" alt="滑蓋式天窗"></div><div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/滑蓋天窗-02.jpg" data-lightgallery="item"><img src="img/projects/滑蓋天窗-02.jpg" alt=""></a></div></article></div>
-            <div class="col-6 col-sm-4 col-lg-3 wow fadeInUp" data-wow-delay=".15s"><article class="thumbnail thumbnail-mary thumbnail-sm"><div class="proj-figure"><img src="img/projects/滑蓋天窗-03.jpg" alt="滑蓋式天窗"></div><div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/滑蓋天窗-03.jpg" data-lightgallery="item"><img src="img/projects/滑蓋天窗-03.jpg" alt=""></a></div></article></div>
-            <div class="col-6 col-sm-4 col-lg-3 wow fadeInUp" data-wow-delay="0s"><article class="thumbnail thumbnail-mary thumbnail-sm"><div class="proj-figure"><img src="img/projects/滑蓋天窗-04.jpg" alt="滑蓋式天窗"></div><div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/滑蓋天窗-04.jpg" data-lightgallery="item"><img src="img/projects/滑蓋天窗-04.jpg" alt=""></a></div></article></div>
-            <div class="col-6 col-sm-4 col-lg-3 wow fadeInUp" data-wow-delay=".05s"><article class="thumbnail thumbnail-mary thumbnail-sm"><div class="proj-figure"><img src="img/projects/滑蓋天窗-05.jpg" alt="滑蓋式天窗"></div><div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/滑蓋天窗-05.jpg" data-lightgallery="item"><img src="img/projects/滑蓋天窗-05.jpg" alt=""></a></div></article></div>
-            <div class="col-6 col-sm-4 col-lg-3 wow fadeInUp" data-wow-delay=".1s"><article class="thumbnail thumbnail-mary thumbnail-sm"><div class="proj-figure"><img src="img/projects/滑蓋天窗-06.jpg" alt="滑蓋式天窗"></div><div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/滑蓋天窗-06.jpg" data-lightgallery="item"><img src="img/projects/滑蓋天窗-06.jpg" alt=""></a></div></article></div>
-            <div class="col-6 col-sm-4 col-lg-3 wow fadeInUp" data-wow-delay=".15s"><article class="thumbnail thumbnail-mary thumbnail-sm"><div class="proj-figure"><img src="img/projects/滑蓋天窗-07.jpg" alt="滑蓋式天窗"></div><div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/滑蓋天窗-07.jpg" data-lightgallery="item"><img src="img/projects/滑蓋天窗-07.jpg" alt=""></a></div></article></div>
-            <div class="col-6 col-sm-4 col-lg-3 wow fadeInUp" data-wow-delay="0s"><article class="thumbnail thumbnail-mary thumbnail-sm"><div class="proj-figure"><img src="img/projects/滑蓋天窗-08.jpg" alt="滑蓋式天窗"></div><div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/滑蓋天窗-08.jpg" data-lightgallery="item"><img src="img/projects/滑蓋天窗-08.jpg" alt=""></a></div></article></div>
-            <div class="col-6 col-sm-4 col-lg-3 wow fadeInUp" data-wow-delay=".05s"><article class="thumbnail thumbnail-mary thumbnail-sm"><div class="proj-figure"><img src="img/projects/滑蓋天窗-10.jpg" alt="滑蓋式天窗"></div><div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/滑蓋天窗-10.jpg" data-lightgallery="item"><img src="img/projects/滑蓋天窗-10.jpg" alt=""></a></div></article></div>
-            <div class="col-6 col-sm-4 col-lg-3 wow fadeInUp" data-wow-delay=".1s"><article class="thumbnail thumbnail-mary thumbnail-sm"><div class="proj-figure"><img src="img/projects/滑蓋天窗-11.jpg" alt="滑蓋式天窗"></div><div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/滑蓋天窗-11.jpg" data-lightgallery="item"><img src="img/projects/滑蓋天窗-11.jpg" alt=""></a></div></article></div>
-            <div class="col-6 col-sm-4 col-lg-3 wow fadeInUp" data-wow-delay=".15s"><article class="thumbnail thumbnail-mary thumbnail-sm"><div class="proj-figure"><img src="img/projects/滑蓋天窗-12.jpg" alt="滑蓋式天窗"></div><div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/滑蓋天窗-12.jpg" data-lightgallery="item"><img src="img/projects/滑蓋天窗-12.jpg" alt=""></a></div></article></div>
-            <div class="col-6 col-sm-4 col-lg-3 wow fadeInUp" data-wow-delay="0s"><article class="thumbnail thumbnail-mary thumbnail-sm"><div class="proj-figure"><img src="img/projects/滑蓋天窗-13.jpg" alt="滑蓋式天窗"></div><div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/滑蓋天窗-13.jpg" data-lightgallery="item"><img src="img/projects/滑蓋天窗-13.jpg" alt=""></a></div></article></div>
-            <div class="col-6 col-sm-4 col-lg-3 wow fadeInUp" data-wow-delay=".05s"><article class="thumbnail thumbnail-mary thumbnail-sm"><div class="proj-figure"><img src="img/projects/滑蓋天窗-15.jpg" alt="滑蓋式天窗"></div><div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/滑蓋天窗-15.jpg" data-lightgallery="item"><img src="img/projects/滑蓋天窗-15.jpg" alt=""></a></div></article></div>
-          </div>
+          <p id="proj-no-result" style="display:none;text-align:center;color:#aaa;padding:60px 0;font-size:15px;">此篩選條件下暫無圖片</p>
         </div>
       </section>
 
-      <!-- 上掀式天窗 -->
-      <section class="section section-lg bg-gray-100">
-        <div class="container">
-          <div class="text-center" style="margin-bottom:36px;">
-            <span class="proj-label">上掀式天窗</span>
-            <h4 class="proj-section-title wow fadeInUp">大角度開啟・極速排熱</h4>
-          </div>
-          <div class="row row-20" data-lightgallery="group">
-            <div class="col-6 col-sm-4 col-lg-3 wow fadeInUp" data-wow-delay="0s"><article class="thumbnail thumbnail-mary thumbnail-sm"><div class="proj-figure"><img src="img/projects/上掀天窗.jpg" alt="上掀式天窗"></div><div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/上掀天窗.jpg" data-lightgallery="item"><img src="img/projects/上掀天窗.jpg" alt=""></a></div></article></div>
-            <div class="col-6 col-sm-4 col-lg-3 wow fadeInUp" data-wow-delay=".05s"><article class="thumbnail thumbnail-mary thumbnail-sm"><div class="proj-figure"><img src="img/projects/上掀天窗02.jpg" alt="上掀式天窗"></div><div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/上掀天窗02.jpg" data-lightgallery="item"><img src="img/projects/上掀天窗02.jpg" alt=""></a></div></article></div>
-            <div class="col-6 col-sm-4 col-lg-3 wow fadeInUp" data-wow-delay=".1s"><article class="thumbnail thumbnail-mary thumbnail-sm"><div class="proj-figure"><img src="img/projects/上掀天窗03.jpg" alt="上掀式天窗"></div><div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/上掀天窗03.jpg" data-lightgallery="item"><img src="img/projects/上掀天窗03.jpg" alt=""></a></div></article></div>
-            <div class="col-6 col-sm-4 col-lg-3 wow fadeInUp" data-wow-delay=".15s"><article class="thumbnail thumbnail-mary thumbnail-sm"><div class="proj-figure"><img src="img/projects/上掀天窗04.jpg" alt="上掀式天窗"></div><div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/上掀天窗04.jpg" data-lightgallery="item"><img src="img/projects/上掀天窗04.jpg" alt=""></a></div></article></div>
-          </div>
-        </div>
-      </section>
+      <!-- Gallery Filter Script -->
+      <script>
+      (function () {
+        var activeProduct = 'all';
+        var activeScene   = 'all';
 
-      <!-- 百葉天窗 -->
-      <section class="section section-lg bg-default">
-        <div class="container">
-          <div class="text-center" style="margin-bottom:36px;">
-            <span class="proj-label">百葉天窗</span>
-            <h4 class="proj-section-title wow fadeInUp">葉片調光・通風不漏雨</h4>
-          </div>
-          <div class="row row-20" data-lightgallery="group">
-            <div class="col-6 col-sm-4 col-lg-3 wow fadeInUp" data-wow-delay="0s"><article class="thumbnail thumbnail-mary thumbnail-sm"><div class="proj-figure"><img src="img/projects/百葉天窗01.jpg" alt="百葉天窗"></div><div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/百葉天窗01.jpg" data-lightgallery="item"><img src="img/projects/百葉天窗01.jpg" alt=""></a></div></article></div>
-            <div class="col-6 col-sm-4 col-lg-3 wow fadeInUp" data-wow-delay=".05s"><article class="thumbnail thumbnail-mary thumbnail-sm"><div class="proj-figure"><img src="img/projects/百葉天窗02.jpg" alt="百葉天窗"></div><div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/百葉天窗02.jpg" data-lightgallery="item"><img src="img/projects/百葉天窗02.jpg" alt=""></a></div></article></div>
-            <div class="col-6 col-sm-4 col-lg-3 wow fadeInUp" data-wow-delay=".1s"><article class="thumbnail thumbnail-mary thumbnail-sm"><div class="proj-figure"><img src="img/projects/百葉天窗03.jpg" alt="百葉天窗"></div><div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/百葉天窗03.jpg" data-lightgallery="item"><img src="img/projects/百葉天窗03.jpg" alt=""></a></div></article></div>
-            <div class="col-6 col-sm-4 col-lg-3 wow fadeInUp" data-wow-delay=".15s"><article class="thumbnail thumbnail-mary thumbnail-sm"><div class="proj-figure"><img src="img/projects/百葉天窗04.jpg" alt="百葉天窗"></div><div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/百葉天窗04.jpg" data-lightgallery="item"><img src="img/projects/百葉天窗04.jpg" alt=""></a></div></article></div>
-          </div>
-        </div>
-      </section>
+        function applyFilter() {
+          var cards   = document.querySelectorAll('.proj-card');
+          var visible = 0;
+          cards.forEach(function (card) {
+            var p = card.getAttribute('data-product');
+            var s = card.getAttribute('data-scene');
+            var showP = activeProduct === 'all' || p === activeProduct;
+            var showS = activeScene  === 'all' || s === activeScene;
+            if (showP && showS) { card.classList.remove('hidden'); visible++; }
+            else                { card.classList.add('hidden'); }
+          });
+          var noResult = document.getElementById('proj-no-result');
+          if (noResult) noResult.style.display = visible === 0 ? 'block' : 'none';
+        }
 
-      <!-- 採光罩／大型天窗 -->
-      <section class="section section-lg bg-gray-100">
-        <div class="container">
-          <div class="text-center" style="margin-bottom:36px;">
-            <span class="proj-label">採光罩 ／ 大型天窗</span>
-            <h4 class="proj-section-title wow fadeInUp">複雜場域・原廠技師現場施工</h4>
-          </div>
-          <div class="row row-20" data-lightgallery="group">
-            <div class="col-6 col-sm-4 col-lg-3 wow fadeInUp" data-wow-delay="0s"><article class="thumbnail thumbnail-mary thumbnail-sm"><div class="proj-figure"><img src="img/projects/採光罩天窗.jpg" alt="採光罩天窗"></div><div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/採光罩天窗.jpg" data-lightgallery="item"><img src="img/projects/採光罩天窗.jpg" alt=""></a></div></article></div>
-            <div class="col-6 col-sm-4 col-lg-3 wow fadeInUp" data-wow-delay=".05s"><article class="thumbnail thumbnail-mary thumbnail-sm"><div class="proj-figure"><img src="img/projects/玻璃採光罩.jpg" alt="玻璃採光罩"></div><div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/玻璃採光罩.jpg" data-lightgallery="item"><img src="img/projects/玻璃採光罩.jpg" alt=""></a></div></article></div>
-            <div class="col-6 col-sm-4 col-lg-3 wow fadeInUp" data-wow-delay=".1s"><article class="thumbnail thumbnail-mary thumbnail-sm"><div class="proj-figure"><img src="img/projects/電動採光罩.jpg" alt="電動採光罩"></div><div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/電動採光罩.jpg" data-lightgallery="item"><img src="img/projects/電動採光罩.jpg" alt=""></a></div></article></div>
-            <div class="col-6 col-sm-4 col-lg-3 wow fadeInUp" data-wow-delay=".15s"><article class="thumbnail thumbnail-mary thumbnail-sm"><div class="proj-figure"><img src="img/projects/FUDE-07.jpg" alt="廠房大型天窗"></div><div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/FUDE-07.jpg" data-lightgallery="item"><img src="img/projects/FUDE-07.jpg" alt=""></a></div></article></div>
-            <div class="col-6 col-sm-4 col-lg-3 wow fadeInUp" data-wow-delay="0s"><article class="thumbnail thumbnail-mary thumbnail-sm"><div class="proj-figure"><img src="img/projects/通風天窗.jpg" alt="通風天窗"></div><div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/通風天窗.jpg" data-lightgallery="item"><img src="img/projects/通風天窗.jpg" alt=""></a></div></article></div>
-            <div class="col-6 col-sm-4 col-lg-3 wow fadeInUp" data-wow-delay=".05s"><article class="thumbnail thumbnail-mary thumbnail-sm"><div class="proj-figure"><img src="img/projects/出入口.jpg" alt="出入口天窗"></div><div class="thumbnail-mary-caption"><a class="icon fl-bigmug-line-zoom60" href="img/projects/出入口.jpg" data-lightgallery="item"><img src="img/projects/出入口.jpg" alt=""></a></div></article></div>
-          </div>
-        </div>
-      </section>
+        document.querySelectorAll('.proj-filter-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var ftype = this.getAttribute('data-ftype');
+            var fval  = this.getAttribute('data-fval');
+            document.querySelectorAll('.proj-filter-btn[data-ftype="' + ftype + '"]').forEach(function (b) {
+              b.classList.remove('active');
+            });
+            this.classList.add('active');
+            if (ftype === 'product') activeProduct = fval;
+            else                     activeScene   = fval;
+            applyFilter();
+          });
+        });
+      }());
+      </script>
 
       <!-- YouTube Videos Section -->
       <section class="section section-lg bg-gray-100">
@@ -192,7 +455,7 @@
               <div class="col-sm-6 col-lg-4 col-xl-3">
                 <div class="oh-desktop">
                   <div class="wow slideInRight" data-wow-delay="0s">
-                    <div class="footer-brand"><a href="#"><img src="img/FUDE-03.png" alt="" width="149" height="43"/></a></div>
+                    <div class="footer-brand"><a href="#"><img src="img/FUDE-03.png" alt="福得金屬 FUDE 品牌標誌" width="149" height="43"/></a></div>
                     <ul class="footer-contacts d-inline-block d-md-block">
                       <li>
                         <div class="unit unit-spacing-xs">
